@@ -1,0 +1,18 @@
+name: Conditional CI Pipeline
+on:
+        push:
+jobs:
+        build:
+                runs-on: ubuntu-latest
+                steps:
+                        - name: build
+                          run: echo "build complete"
+
+        test:  
+              runs-on: ubuntu-latest
+              needs: build
+              if: startsWith(github.ref, 'refs/heads/feature/') && success()
+              steps:
+                      - name: test
+                        run: echo "test complete" 
+
